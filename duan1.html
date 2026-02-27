@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Đăng Ký Thành Viên</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Cấu hình cốt lõi & Reset --- */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-body: #f8fafc;
+            --text-main: #1e293b;
+            --text-label: #64748b;
+            --white: #ffffff;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Trang trí nền trang --- */
+        .top-banner {
+            height: 250px;
+            background: radial-gradient(circle at top right, #818cf8, #4f46e5);
+            width: 100%;
+            position: absolute;
+            top: 0;
+            z-index: -1;
+            border-radius: 0 0 50px 50px;
+        }
+
+        /* --- Khung nội dung chính --- */
+        .wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            max-width: 600px;
+            width: 100%;
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        h2 {
+            font-weight: 800;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .sub-title {
+            text-align: center;
+            color: var(--text-label);
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* --- Bố cục Biểu mẫu --- */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-label);
+            margin-bottom: 8px;
+            margin-left: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fcfdfe;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            background: var(--white);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 100px;
+        }
+
+        /* --- Nút bấm --- */
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+
+        /* --- Footer (Liên kết cố định) --- */
+        footer {
+            background: #0f172a;
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-tag {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .footer-link:hover {
+            background: var(--white);
+            color: #0f172a;
+        }
+
+        /* --- Responsive (Mobile) --- */
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .card { padding: 30px 20px; }
+            h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner"></div>
+
+    <div class="wrapper">
+        <div class="card">
+            <h2>Gia Nhập Cộng Đồng 🚀</h2>
+            <p class="sub-title">Hãy điền thông tin để bắt đầu hành trình của bạn</p>
+
+            <form id="regForm">
+                <div class="form-group">
+                    <label>HỌ VÀ TÊN</label>
+                    <input type="text" placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>SỐ ĐIỆN THOẠI</label>
+                        <input type="tel" pattern="[0-9]{10}" placeholder="09xxxxxxxx" required title="Số điện thoại phải có 10 chữ số">
+                    </div>
+                    <div class="form-group">
+                        <label>NGÀY SINH</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>GIỚI TÍNH</label>
+                        <select>
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>CHỌN CÂU LẠC BỘ</label>
+                        <select>
+                            <option>Âm nhạc & Nghệ thuật</option>
+                            <option>Lập trình & Công nghệ</option>
+                            <option>Kỹ năng thuyết trình</option>
+                            <option>Câu lạc bộ Thể thao</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>TÀI NĂNG & KINH NGHIỆM</label>
+                    <textarea placeholder="Bạn có năng khiếu gì không? Hãy chia sẻ với chúng mình nhé..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Xác nhận đăng ký</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-tag">© 2026 Toàn quyền thuộc về Câu Lạc Bộ Sinh Viên</p>
+        <p style="margin-bottom: 20px;">Sẵn sàng để trở thành một mảnh ghép của chúng mình?</p>
+        <a href="#" class="footer-link">
+            <span>📝 Đăng ký ngay bây giờ</span>
+        </a>
+    </footer>
+
+    <script>
+        // Xử lý thông báo khi gửi đơn
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Bạn có thể thay đổi link redirect hoặc thực hiện hành động gửi dữ liệu tại đây
+            alert('🎉 Chúc mừng! Đơn đăng ký của bạn đã được tiếp nhận thành công.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

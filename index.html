@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Câu Lạc Bộ</title>
+    <style>
+        /* Giao diện tổng thể */
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 50px 20px;
+            color: #1e293b;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        /* Lưới các thẻ CLB */
+        .club-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Thẻ Câu Lạc Bộ */
+        .club-card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .club-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .club-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .club-info {
+            padding: 24px;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .club-info h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.25rem;
+            color: #1e293b;
+        }
+
+        .club-info p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 20px;
+        }
+
+        /* Nút chi tiết bên trong thẻ */
+        .btn-outline {
+            padding: 8px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        /* Khu vực Nút Đăng Ký Cuối Trang */
+        .registration-footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary-large {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary-large:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Phân loại màu sắc nhẹ cho từng thẻ */
+        .music { border-top: 6px solid #f43f5e; }
+        .tech { border-top: 6px solid #3b82f6; }
+        .skill { border-top: 6px solid #eab308; }
+        .sport { border-top: 6px solid #10b981; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Gia Nhập Cộng Đồng CLB</h1>
+        <p class="subtitle">Khám phá đam mê - Kết nối bạn bè - Phát triển bản thân</p>
+    </header>
+
+    <div class="club-grid">
+        <div class="club-card music">
+            <img src="ad.jpg" alt="Âm nhạc" class="club-image">
+            <div class="club-info">
+                <h3>Âm nhạc & Nghệ thuật</h3>
+                <p>Nơi dành cho những tâm hồn nghệ sĩ, từ ca hát, chơi nhạc cụ đến hội họa sáng tạo.</p>
+                <a href="#" class="btn-outline">Xem chi tiết</a>
+            </div>
+        </div>
+
+        <div class="club-card tech">
+            <img src="duan3.jpg" alt="Công nghệ" class="club-image">
+            <div class="club-info">
+                <h3>Công nghệ & Lập trình</h3>
+                <p>Chinh phục thế giới số, học lập trình, lắp ráp robot và khám phá trí tuệ nhân tạo.</p>
+                <a href="#" class="btn-outline">Xem chi tiết</a>
+            </div>
+        </div>
+
+        <div class="club-card skill">
+            <img src="duan4.jpg" alt="Thuyết trình" class="club-image">
+            <div class="club-info">
+                <h3>Kỹ năng thuyết trình</h3>
+                <p>Tự tin đứng trước đám đông, rèn luyện tư duy phản biện và nghệ thuật lôi cuốn người nghe.</p>
+                <a href="#" class="btn-outline">Xem chi tiết</a>
+            </div>
+        </div>
+
+        <div class="club-card sport">
+            <img src="duan2.jpg" alt="Thể thao" class="club-image">
+            <div class="club-info">
+                <h3>Câu lạc bộ Thể thao</h3>
+                <p>Nâng tầm thể chất với bóng đá, bóng rổ, cầu lông và các hoạt động teambuilding sôi nổi.</p>
+                <a href="#" class="btn-outline">Xem chi tiết</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="registration-footer">
+        <h2>Bạn đã sẵn sàng chưa?</h2>
+        <p>Đăng ký ngay hôm nay để nhận thông báo về lịch sinh hoạt mới nhất!</p>
+        <br>
+        <a href="duan1.html" class="btn-primary-large">ĐĂNG KÝ THÀNH VIÊN NGAY</a>
+    </div>
+
+</body>
+</html>
